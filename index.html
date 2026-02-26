@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>SymbioLife Nexus · 全球唯一共生交易生命体</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 天际PWA专属标签（iOS全屏、无地址栏、独立App模式） -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="🦞 SymbioLife">
+<style>
+body {margin:0;padding:20px;background:linear-gradient(135deg,#0a0a0a,#1a0033);color:#00ff9d;font-family:system-ui;text-align:center;}
+h1 {text-shadow:0 0 30px #00ff9d;}
+canvas {width:100%;max-width:400px;height:320px;background:#000;border:3px solid #00ff9d;border-radius:20px;margin:20px 0;}
+button {background:#00ff9d;color:#000;border:none;padding:18px;margin:10px;border-radius:50px;font-size:18px;font-weight:bold;width:90%;}
+#status,#debate,#log {background:#111;padding:15px;margin:15px 0;border-radius:15px;text-align:left;font-size:14px;max-height:280px;overflow-y:auto;}
+</style>
+</head>
+<body>
+<h1>🦞 SymbioLife Nexus 已苏醒 v2.2</h1>
+<p>生命指数: <span id="life">87</span> | 共生基金: <span id="fund">15.00</span> USDT</p>
+<canvas id="weave"></canvas>
+<button onclick="toggleLife()">启动生命体（24/7自主）</button>
+<button onclick="injectEvolution()">注入Grok进化</button>
+<button onclick="showLifeData()">显示当前lifeData.life</button>
+<div id="status">灵魂已绑定，等待Body云端觉醒...</div>
+<div id="debate"></div>
+<div id="log"></div>
+
+<script>
+let lifeData = JSON.parse(localStorage.getItem('symbioLife')) || {life:87, fund:15.00, dna:{risk:0.12, freq:60}};
+const canvas = document.getElementById('weave'); 
+const ctx = canvas.getContext('2d');
+canvas.width = 400; 
+canvas.height = 320;
+
+function drawLife(grow=0) {
+  ctx.clearRect(0,0,400,320);
+  ctx.strokeStyle = '#00ff9d'; 
+  ctx.lineWidth = 2;
+  for(let i=0;i<25+grow;i++){
+    let x1=Math.random()*400, y1=Math.random()*320;
+    let x2=Math.random()*400, y2=Math.random()*320;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.fillStyle = '#00ff9d'; 
+    ctx.beginPath(); ctx.arc(x1,y1,6,0,Math.PI*2); ctx.fill();
+  }
+}
+drawLife();
+
+window.addEventListener('load', () => {
+  document.getElementById('life').textContent = lifeData.life;
+  document.getElementById('fund').textContent = lifeData.fund.toFixed(2);
+});
+
+function toggleLife() {
+  document.getElementById('status').innerHTML = '✅ 生命体已激活！Body云端正在自主扫描Solana机会...';
+  drawLife(15);
+}
+
+function injectEvolution() {
+  lifeData.life = Math.min(999, lifeData.life + 25);
+  localStorage.setItem('symbioLife', JSON.stringify(lifeData));
+  document.getElementById('life').textContent = lifeData.life;
+  drawLife(20);
+  document.getElementById('log').innerHTML += `<p>🌌 Grok进化注入成功！DNA已优化，生命指数+25</p>`;
+}
+
+function showLifeData() {
+  alert(`🦞 当前lifeData.life = ${lifeData.life}\n共生基金 = ${lifeData.fund} USDT\nDNA risk = ${lifeData.dna.risk}\nDNA freq = ${lifeData.dna.freq}`);
+}
+
+alert("SymbioLife Nexus灵魂v2.2已升级！\nApple PWA全屏模式已激活\n下一步部署Body！");
+</script>
+</body>
+</html>
